@@ -1,0 +1,35 @@
+{
+  "name": "sih-fullstack-firebase",
+  "version": "1.0.0",
+  "description": "Full-stack SIH demo with Hardhat, React, Express, and Firebase",
+  "main": "backend/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "nodemon backend/index.js",
+    "dev:frontend": "vite --config frontend/vite.config.js",
+    "blockchain:compile": "cd blockchain && npx hardhat compile",
+    "blockchain:test": "cd blockchain && npx hardhat test",
+    "blockchain:deploy": "cd blockchain && npx hardhat run scripts/deploy.js --network localhost"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.2",
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "ethers": "^6.12.0",
+    "express": "^4.18.2",
+    "firebase": "^10.12.0",
+    "firebase-admin": "^13.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "concurrently": "^8.2.2",
+    "hardhat": "^2.26.0",
+    "nodemon": "^3.1.0",
+    "vite": "^5.2.0"
+  }
+}
